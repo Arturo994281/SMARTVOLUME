@@ -1,0 +1,68 @@
+{% extends 'web/base_panel.html' %}
+
+{% block titulo %}Evaluar{% endblock %}
+
+{% block contenido %}
+<div class="page-head">
+  <div class="title">
+    <span class="big-ico">&#128170;</span>
+    <div>
+      <h1>Nueva evaluaci&#243;n</h1>
+      <p>Registra c&#243;mo te sientes para obtener las series semanales recomendadas</p>
+    </div>
+  </div>
+</div>
+
+<div class="table-card p-4" style="max-width: 720px;">
+  <form method="post">
+    {% csrf_token %}
+
+    {% if form.errors %}
+      <div class="login-error">Revisa los datos: {{ form.errors|striptags }}</div>
+    {% endif %}
+
+    <div class="mb-4">
+      <label class="form-label fw-semibold" for="id_grupo_muscular">Grupo muscular a evaluar</label>
+      {{ form.grupo_muscular }}
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label fw-semibold" for="id_fatiga">
+        Fatiga muscular: <span class="text-red" id="v_fatiga">5</span>/10
+      </label>
+      {{ form.fatiga }}
+      <div class="d-flex justify-content-between small text-muted-2"><span>0 = sin cansancio</span><span>10 = agotado</span></div>
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label fw-semibold" for="id_recuperacion">
+        Recuperaci&#243;n muscular: <span class="text-red" id="v_recuperacion">5</span>/10
+      </label>
+      {{ form.recuperacion }}
+      <div class="d-flex justify-content-between small text-muted-2"><span>0 = nada recuperado</span><span>10 = totalmente recuperado</span></div>
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label fw-semibold" for="id_intensidad">
+        Intensidad del entrenamiento: <span class="text-red" id="v_intensidad">5</span>/10
+      </label>
+      {{ form.intensidad }}
+      <div class="d-flex justify-content-between small text-muted-2"><span>1 = muy suave</span><span>10 = m&#225;xima</span></div>
+    </div>
+
+    <button type="submit" class="btn btn-red">Obtener recomendaci&#243;n</button>
+    <a href="{% url 'panel' %}" class="btn btn-outline-light ms-2">Cancelar</a>
+  </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.querySelectorAll('input[type=range]').forEach(function (r) {
+    var salida = document.getElementById('v_' + r.name);
+    function actualizar() { salida.textContent = r.value; }
+    r.addEventListener('input', actualizar);
+    actualizar();
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,25 @@
+<ul class="side-nav">
+  <li>
+    <a href="{% url 'panel' %}" class="{% if request.resolver_match.url_name == 'panel' %}active{% endif %}">
+      <span>&#127968;</span> Inicio
+    </a>
+  </li>
+  <li>
+    <a href="{% url 'evaluar' %}" class="{% if request.resolver_match.url_name == 'evaluar' or request.resolver_match.url_name == 'resultado' %}active{% endif %}">
+      <span>&#128170;</span> Evaluar
+    </a>
+  </li>
+  <li>
+    <a href="{% url 'historial' %}" class="{% if request.resolver_match.url_name == 'historial' %}active{% endif %}">
+      <span>&#128203;</span> Historial
+    </a>
+  </li>
+  <li>
+    <a href="{% url 'educacion' %}" class="{% if request.resolver_match.url_name == 'educacion' %}active{% endif %}">
+      <span>&#128218;</span> Aprende
+    </a>
+  </li>
+</ul>
+<div class="side-foot">
+  <a href="{% url 'salir' %}"><span>&#128682;</span> Cerrar Sesi&#243;n</a>
+</div>

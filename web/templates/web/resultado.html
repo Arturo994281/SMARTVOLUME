@@ -1,0 +1,51 @@
+{% extends 'web/base_panel.html' %}
+
+{% block titulo %}Resultado{% endblock %}
+
+{% block contenido %}
+<div class="page-head">
+  <div class="title">
+    <span class="big-ico">&#128202;</span>
+    <div>
+      <h1>Tu recomendaci&#243;n</h1>
+      <p>{{ ev.grupo_muscular }} &#183; {{ ev.creado|date:"d/m/Y H:i" }}</p>
+    </div>
+  </div>
+  <div>
+    <a href="{% url 'evaluar' %}?editar={{ ev.pk }}" class="btn btn-red">Modificar datos</a>
+    <a href="{% url 'evaluar' %}" class="btn btn-outline-light ms-1">Nueva evaluaci&#243;n</a>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-12 col-lg-5">
+    <div class="stat-card p-4">
+      <div class="lbl mb-1">Series semanales recomendadas</div>
+      <div class="big-num">{{ ev.series_recomendadas }}</div>
+      <span class="pill {% if ev.categoria == 'Pocas' %}pill-pend{% else %}pill-ok{% endif %}">
+        {% if ev.categoria == 'Pocas' %}Pocas series{% elif ev.categoria == 'Moderadas' %}Series moderadas{% else %}Muchas series{% endif %}
+      </span>
+      <div class="meter mt-4"><div class="meter-fill" style="width: {{ porcentaje }}%"></div></div>
+      <div class="d-flex justify-content-between small text-muted-2 mt-1"><span>4</span><span>20</span></div>
+    </div>
+
+    <div class="table-card p-3 mt-3">
+      <div class="fw-semibold mb-2">Datos ingresados</div>
+      <div class="d-flex justify-content-between"><span class="text-muted-2">Fatiga</span><span>{{ ev.fatiga }}/10</span></div>
+      <div class="d-flex justify-content-between"><span class="text-muted-2">Recuperaci&#243;n</span><span>{{ ev.recuperacion }}/10</span></div>
+      <div class="d-flex justify-content-between"><span class="text-muted-2">Intensidad</span><span>{{ ev.intensidad }}/10</span></div>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-7">
+    <div class="table-card p-4 h-100">
+      <h2 class="h5 fw-bold">&#191;Por qu&#233; esta recomendaci&#243;n?</h2>
+      <p class="explicacion">{{ ev.explicacion|linebreaksbr }}</p>
+      <p class="small text-muted-2 mb-0">
+        La intensidad se guarda en tu historial, pero el modelo difuso de esta etapa solo usa fatiga y recuperaci&#243;n.
+        Esta recomendaci&#243;n es informativa y con fines educativos.
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

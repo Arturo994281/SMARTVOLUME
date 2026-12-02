@@ -1,0 +1,17 @@
+.brand-sub { color: #cfcfd6; letter-spacing: 3px; font-size: .75rem; margin-top: .3rem; }
+.dark-input, .form-select.dark-input {
+  background-color: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+}
+.dark-input:focus { background-color: var(--surface-2); color: var(--text); border-color: var(--red); box-shadow: 0 0 0 3px rgba(225,29,42,.2); }
+.form-range { accent-color: var(--red); }
+.big-num { font-size: 4rem; font-weight: 800; line-height: 1; color: var(--red); margin-bottom: .6rem; }
+.meter { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.meter-fill { height: 100%; background: linear-gradient(90deg, var(--amber), var(--red)); border-radius: 999px; }
+.explicacion { color: var(--text); line-height: 1.7; }
+.pager a {
+  min-width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 6px; background: var(--surface-2); font-size: .85rem; color: var(--text);
+}
+.pager a:hover { background: var(--border); }
+.hero .btn-red { position: relative; z-index: 1; }
+.btn-outline-light { border-color: var(--border); }

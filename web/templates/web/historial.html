@@ -1,0 +1,55 @@
+{% extends 'web/base_panel.html' %}
+
+{% block titulo %}Historial{% endblock %}
+
+{% block contenido %}
+<div class="page-head">
+  <div class="title">
+    <span class="big-ico">&#128203;</span>
+    <div>
+      <h1>Historial</h1>
+      <p>Tus evaluaciones y recomendaciones anteriores</p>
+    </div>
+  </div>
+  <a href="{% url 'evaluar' %}" class="btn btn-red">+ Nueva evaluaci&#243;n</a>
+</div>
+
+<div class="table-card">
+  {% if pagina.object_list %}
+  <div class="table-responsive">
+    <table class="table-smart">
+      <thead>
+        <tr><th>#</th><th>Fecha</th><th>Grupo</th><th>Fatiga</th><th>Recuperaci&#243;n</th><th>Intensidad</th><th>Series</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for e in pagina %}
+        <tr>
+          <td>{{ e.pk }}</td>
+          <td>{{ e.creado|date:"d/m/Y H:i" }}</td>
+          <td>{{ e.grupo_muscular }}</td>
+          <td>{{ e.fatiga }}/10</td>
+          <td>{{ e.recuperacion }}/10</td>
+          <td>{{ e.intensidad }}/10</td>
+          <td><span class="pill {% if e.categoria == 'Pocas' %}pill-pend{% else %}pill-ok{% endif %}">{{ e.series_recomendadas }}</span></td>
+          <td><a href="{% url 'resultado' e.pk %}" class="text-red">Ver</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pager">
+    {% if pagina.has_previous %}<a href="?page={{ pagina.previous_page_number }}">&#8249;</a>{% else %}<span>&#8249;</span>{% endif %}
+    {% for n in pagina.paginator.page_range %}
+      {% if n == pagina.number %}<span class="on">{{ n }}</span>{% else %}<a href="?page={{ n }}">{{ n }}</a>{% endif %}
+    {% endfor %}
+    {% if pagina.has_next %}<a href="?page={{ pagina.next_page_number }}">&#8250;</a>{% else %}<span>&#8250;</span>{% endif %}
+  </div>
+  {% else %}
+  <div class="p-5 text-center text-muted-2">
+    Todav&#237;a no tienes evaluaciones.<br>
+    <a href="{% url 'evaluar' %}" class="btn btn-red mt-3">Hacer mi primera evaluaci&#243;n</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
